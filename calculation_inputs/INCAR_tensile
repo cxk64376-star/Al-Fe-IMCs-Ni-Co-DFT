@@ -1,0 +1,38 @@
+#----------- general seting--------------
+SYSTEM  =  IMC-relax
+PREC = Accurate
+ALGO = Normal
+ISTART  =  0 ## 从头计算，不读取任何之前的 WAVECAR 或 CHGCAR 文
+ICHARG = 2 ##从头计算
+
+#------------------------
+ENCUT = 520
+ISMEAR = 1 ## metal:1 ; 半导体或者绝缘体用-5
+SIGMA = 0.1
+ADDGRID = TRUE
+#Ionic relaxation
+IBRION = 2 # -1 #scf不优化ionic;  2-cg
+NSW = 500
+ISIF = 3  ###: relax atomc position; 3: position,cel shape, volume
+EDIFFG = -0.02 ##当最大原子受力小于0.02 eV/Å时停止优化
+POTIM = 0.2
+#考虑magmom
+ISPIN = 2 ###自旋
+MAGMOM = 78*5 24*0.6
+
+#Electronic Relaxation
+EDIFF = 1E-7
+NELM = 100
+NELMIN  =  6 #每一步离子（原子）运动中最少的电子迭代步数
+NELMDL  =  -5
+
+POTIM = 0.2
+LMAXFOCK = 4
+
+#
+##----------------------------------
+LASPH = True
+LMAXMIX = 4
+LREAL = Auto  #小体系用false;大体系用Auto或者true
+LWAVE = False
+NCORE = 4

@@ -1,0 +1,7 @@
+COHPstartEnergy  -22
+COHPendEnergy     18
+basisSet pbeVaspFit2015
+basisFunctions Al 3s 3p
+basisFunctions Fe 3p 3d 4s
+
+cohpGenerator from 2 to 3 type Al type Fe
