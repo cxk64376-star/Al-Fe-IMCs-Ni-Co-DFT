@@ -1,1 +1,60 @@
+Limited License for Peer Review and Verification
+
+This license applies to the accompanying research materials for the
+manuscript entitled
+
+Bulk mechanical response and interfacial adhesion of θ-Al13Fe4 and η-Al5Fe2
+with Ni and Co on Fe sites: A first-principles study
+
+1. Scope
+
+The rights holders grant the permissions below only for the original
+research data, structures, input files, scripts and documentation that
+they have authority to license and that support this manuscript.
+The rights holders retain all other rights.
+
+2. Permitted use
+
+Editors, peer reviewers and verification personnel designated by the
+journal or the authors may use these materials solely to evaluate the
+manuscript and verify its reported results. This permission is
+non-exclusive and applies for the duration of that review or verification.
+
+For that purpose, authorized recipients may
+
+- inspect the files and make the working copies they need,
+- adapt inputs and scripts in a private working environment, run
+  calculations, reanalyze data and regenerate figures and tables,
+- exchange necessary files securely with other authorized participants
+  in the same review or verification, and
+- include the excerpts, plots and numerical comparisons needed to
+  document their findings in confidential reports to the editors,
+  authors or designated verification personnel.
+
+3. Confidentiality and other uses
+
+Keep the materials and working copies confidential. Preserve this notice
+with any copies shared within the authorized review process. Follow the
+journal's applicable confidentiality and record-retention requirements.
+
+This license grants no permission to post the materials publicly,
+distribute them outside the review process, sublicense them or reuse them
+for independent research, publications or commercial purposes. Such uses
+require separate permission from the relevant rights holders unless
+otherwise permitted by law. Permission may be requested through the
+handling editor or the corresponding authors.
+
+4. Third-party materials
+
+Third-party software, pseudopotentials, copyrighted reference materials
+and other third-party content remain subject to their own terms. This
+license grants no rights to VASP, its PAW datasets or POTCAR files,
+ATAT, VASPKIT, LOBSTER, VESTA or OVITO. Obtain any required software
+and datasets separately under the applicable licenses.
+
+5. Reservation of rights
+
+The materials are supplied as provided for scientific review, without
+warranty to the extent permitted by law. This license does not limit
+rights or exceptions available under applicable law.
 
