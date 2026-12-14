@@ -4,9 +4,26 @@
 
 This archive supports the comparison of Fe-site substitution in two bulk intermetallic compounds and at their respective interfaces with Al and Fe. Throughout this guide, **θ** denotes Al₁₃Fe₄ and **η** denotes Al₅Fe₂.
 
-[Directory guide](#directory-guide) · [Main figures](#main-figures) · [Tables and supplementary material](#tables-and-supplementary-material) · [Model key](#model-key) · [Verification examples](#verification-examples) · [License](LICENSE)
+[Downloading the data](#downloading-the-data) · [Directory guide](#directory-guide) · [Main figures](#main-figures) · [Tables and supplementary material](#tables-and-supplementary-material) · [Model key](#model-key) · [Verification examples](#verification-examples) · [License](LICENSE)
 
 Use the [main figure index](#main-figures) to locate the data for Figs. 1–10. The [plotting workbook](figure_data/data.xlsx) contains the numerical series for Figs. 3, 4 and 9. All links are relative to the archive root.
+
+## Downloading the data
+
+For Figs. 3, 4 and 9, open the [plotting workbook](figure_data/data.xlsx) directly. The tables, structures, DOS spectra and COHP results can also be downloaded individually from the links below.
+
+[Git LFS](https://git-lfs.com/) stores the 21 charge-density difference grids for Figs. 7 and 10 and two additional `CHGCAR` files. The full set is approximately 6.94 GiB. If a downloaded file begins with `version https://git-lfs.github.com/spec/v1`, it is a pointer to the data.
+
+To retrieve a single grid, install Git LFS and run the following commands in Git Bash or a compatible shell. This example selects the θ model with nine Ni and three Co atoms in Fig. 7(a).
+
+```bash
+git lfs install
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/cxk64376-star/Al-Fe-IMCs-Ni-Co-DFT.git
+cd Al-Fe-IMCs-Ni-Co-DFT
+git lfs pull --include="electronic_structure/chg/Al13Fe4/CHGDIFF_3co9ni.vasp"
+```
+
+For a different grid, replace the path in the last command. To retrieve all 23 large files from an existing clone, run `git lfs pull` at the repository root.
 
 ## Directory guide
 
@@ -16,7 +33,7 @@ Use the [main figure index](#main-figures) to locate the data for Figs. 1–10. 
 | [formation_energy/](formation_energy/) | 2.2, 3.1 | Table 2 | Supercell energies and formation energies per atom |
 | [elastic_properties/](elastic_properties/) | 2.2, 3.2 | Fig. 3, Table S3 | Selected elastic constants, moduli, Poisson’s ratio and B/G in [data.docx](elastic_properties/data.docx) |
 | [tensile_properties/](tensile_properties/) | 2.2, 3.2 | Figs. 4 and 5 | Axial stress–strain data and selected atomic configurations under tension |
-| [electronic_structure/](electronic_structure/) | 2.2, 2.3, 3.3, 3.4 | Figs. 6–8 and 10, Fig. S1, Table S4 | Densities of states, charge-density differences and bulk bonding spectra |
+| [electronic_structure/](electronic_structure/) | 2.2, 2.3, 3.3, 3.4 | Figs. 6–8 and 10, Fig. S1, Table S4 | [Densities of states](electronic_structure/dos/), [charge-density differences](electronic_structure/chg/) and [bonding spectra and integrals](electronic_structure/cohp/) |
 | [interface_properties/](interface_properties/) | 2.3, 3.4 | Figs. 1(c,d), 9 and 10, Fig. S1, Table S2 | Interface structures, joined and separated slab energies, bulk references and energies per unit area |
 | [calculation_inputs/](calculation_inputs/) | 2.2–2.4 | Figs. 1–10, Fig. S1, Tables 2, S3 and S4 (methods) | VASP input examples and a LOBSTER projection example |
 | [figure_data/](figure_data/) | 3.2, 3.4 | Figs. 3, 4 and 9 | Worksheets `Figure3`, `Figure4` and `Figure9` |
@@ -41,6 +58,14 @@ The loading axis is normal to the parent (001) plane. Multiply fractional strain
 Each [Henley cluster directory](tensile_properties/henley-cluster/) contains three configurations. The files `CONTCAR-0.05`, `CONTCAR-0.1` and `CONTCAR-0.15` correspond to 5%, 10% and 15% tensile strain, respectively. To compare the right-hand column of Fig. 5 at 15% strain, open the [Fe](tensile_properties/henley-cluster/Fe/CONTCAR-0.15), [Ni](tensile_properties/henley-cluster/Ni/CONTCAR-0.15) and [Co](tensile_properties/henley-cluster/Co/CONTCAR-0.15) configurations.
 
 ### Electronic structure and interfaces
+
+The [electronic structure data](electronic_structure/) are organized by analysis. Use the [model key](#model-key) to match each bulk composition across the three directories.
+
+| Directory | Data in the archive | Manuscript figures and tables |
+| --- | --- | --- |
+| [dos/](electronic_structure/dos/) | Total and projected densities of states for 12 bulk models and orbital projections for 12 interface configurations | Fig. 6 and Fig. S1 |
+| [chg/](electronic_structure/chg/) | Charge-density difference grids for 12 bulk models and 9 interface configurations | Fig. 7 and Fig. 10 |
+| [cohp/](electronic_structure/cohp/) | Energy-resolved COHP spectra and integrated bond lists for 12 bulk models | Fig. 8 and Table S4 |
 
 | Panel | Source | Reading guide |
 | --- | --- | --- |
@@ -91,6 +116,7 @@ The numbers in the electronic-structure paths are atom counts. For example, the 
 
 ## Calculation inputs and access
 
-The [input directory](calculation_inputs/) contains examples for [relaxation](calculation_inputs/INCAR_relax), [self-consistent calculations](calculation_inputs/INCAR_scf), [elasticity](calculation_inputs/INCAR_elastic), [tension](calculation_inputs/INCAR_tensile), [DOS](calculation_inputs/INCAR_dos) and [Al–Fe COHP analysis](calculation_inputs/lobsterin). Sections 2.1–2.4 describe model construction and calculation settings. The [DOS](electronic_structure/dos/Al5Fe2/32fe/sub.sh) and [LOBSTER](electronic_structure/cohp/Al5Fe2/32fe/0/sub_lobster.sh) shell scripts are job-submission examples for the η parent.
+The [input directory](calculation_inputs/) contains VASP input examples for [relaxation](calculation_inputs/INCAR_relax), [self-consistent calculations](calculation_inputs/INCAR_scf), [elasticity](calculation_inputs/INCAR_elastic), [tension](calculation_inputs/INCAR_tensile) and [DOS](calculation_inputs/INCAR_dos). The [LOBSTER input](calculation_inputs/lobsterin) specifies the projection basis and the Al–Fe pair selection for COHP analysis. Sections 2.1–2.4 describe model construction and calculation settings.
 
+The [LICENSE](LICENSE) permits confidential editorial review and verification by authorized recipients. Obtain third-party software and PAW datasets separately under the applicable licenses.
 The [LICENSE](LICENSE) permits confidential editorial review and verification by authorized recipients. Obtain third-party software and PAW datasets separately under the applicable licenses.
