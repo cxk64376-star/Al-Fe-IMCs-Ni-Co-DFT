@@ -18,7 +18,7 @@ EDIFFG = -0.02 ##当最大原子受力小于0.02 eV/Å时停止优化
 POTIM = 0.2
 #考虑magmom
 ISPIN = 2 ###自旋
-MAGMOM = 78*5 24*0.6
+MAGMOM = 78*0.6 24*5
 
 #Electronic Relaxation
 EDIFF = 1E-7
